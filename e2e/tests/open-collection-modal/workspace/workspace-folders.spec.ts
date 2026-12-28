@@ -168,6 +168,11 @@ test.describe('Open collection modal: workspace folders and exports', () => {
       await expect(openCollectionModal.note()).not.toContainText('skipped');
       await expect(openCollectionModal.noteActionButton()).toHaveText('Add to search locations');
     });
+
+    await test.step('Hover "these folders" and verify it names the workspace folder and the picked collection', async () => {
+      await openCollectionModal.noteFolders().hover();
+      await expect(openCollectionModal.noteFolderNames()).toHaveText(/^Petstore\s+Api$/);
+    });
   });
 
   test('hands a workspace export zip on Import to the Import Workspace dialog', async ({ createTmpDir }) => {
